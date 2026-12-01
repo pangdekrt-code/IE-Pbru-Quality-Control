@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IE Quality Control Inspection System | สาขาวิชาวิศวกรรมอุตสาหการ</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Prompt & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        burgundy: {
+                            950: '#3D060D',
+                            900: '#5E0B15',
+                            800: '#800020',
+                            700: '#9E1B32',
+                            100: '#F9EBEF',
+                            50: '#FDF6F8',
+                        },
+                        gold: {
+                            600: '#A68238',
+                            500: '#C5A059',
+                            400: '#D8B979',
+                            200: '#EFE0BE',
+                            100: '#F9F3E6',
+                        },
+                        cream: '#FDFBFB'
+                    },
+                    boxShadow: {
+                        'elegant': '0 10px 30px -5px rgba(94, 11, 21, 0.08), 0 4px 12px -2px rgba(94, 11, 21, 0.04)',
+                        'gold-glow': '0 0 15px rgba(197, 160, 89, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-burgundy-800 selection:text-white">
+
+    <!-- ================= HEADER SECTION ================= -->
+    <header class="bg-gradient-to-r from-burgundy-950 via-burgundy-900 to-burgundy-800 text-white border-b-4 border-gold-500 shadow-lg relative overflow-hidden">
+        <!-- Decorative Subtle Grid Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#C5A059 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <!-- Title & System Name -->
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-burgundy-950/80 border-2 border-gold-500 flex items-center justify-center shrink-0 shadow-gold-glow">
+                        <i class="fa-solid fa-industry text-2xl sm:text-3xl text-gold-400"></i>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-200 text-xs font-medium tracking-wider uppercase mb-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+                            Industrial Engineering Analytics
+                        </div>
+                        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
+                            IE Quality Control Inspection System
+                        </h1>
+                        <p class="text-burgundy-100 text-sm sm:text-base mt-0.5 font-light">
+                            ระบบตรวจสอบคุณภาพและคำนวณอัตราของเสียในสายการผลิต
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Department & Author Badge -->
+                <div class="bg-burgundy-950/60 backdrop-blur-sm border border-gold-500/50 rounded-xl px-4 py-3 text-left md:text-right shrink-0">
+                    <div class="text-gold-400 font-semibold text-sm sm:text-base flex items-center md:justify-end gap-2">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>สาขาวิชาวิศวกรรมอุตสาหการ</span>
+                    </div>
+                    <div class="text-white/90 text-xs sm:text-sm mt-1 font-normal">
+                        โดย <span class="font-medium text-gold-200">ผู้ช่วยศาสตราจารย์ชลาลัย วงเวียน</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Top Grid: Input Form & Inspection Result -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            
+            <!-- LEFT COLUMN: INPUT FORM (5 Cols) -->
+            <section class="lg:col-span-5 bg-white rounded-2xl shadow-elegant border border-burgundy-100 overflow-hidden">
+                <div class="bg-burgundy-50 px-6 py-4 border-b border-burgundy-100 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-burgundy-900 text-gold-400 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <h2 class="font-semibold text-burgundy-900 text-base sm:text-lg">บันทึกข้อมูลการผลิตประจำกะ</h2>
+                    </div>
+                    <span class="text-xs font-mono text-burgundy-700 bg-white px-2.5 py-1 rounded-md border border-burgundy-100">SHIFT DATA</span>
+                </div>
+
+                <form id="qcForm" class="p-6 space-y-5" novalidate>
+                    <!-- Optional Line / Batch Name -->
+                    <div>
+                        <label for="lineName" class="block text-sm font-medium text-slate-700 mb-1.5">
+                            สายการผลิต / รหัสกะ (Production Line) <span class="text-slate-400 font-normal text-xs">(ไม่บังคับ)</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <input type="text" id="lineName" placeholder="เช่น Line A - Morning Shift" 
+                                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-burgundy-800/20 focus:border-burgundy-800 transition">
+                        </div>
+                    </div>
+
+                    <!-- Total Units Manufactured -->
+                    <div>
+                        <label for="totalUnits" class="block text-sm font-medium text-slate-700 mb-1.5">
+                            จำนวนชิ้นงานที่ผลิตได้ทั้งหมด <span class="text-burgundy-800">*</span>
+                            <span class="block text-xs text-slate-500 font-normal">Total Units Manufactured (ชิ้น)</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-burgundy-800">
+                                <i class="fa-solid fa-boxes-stacked"></i>
+                            </div>
+                            <input type="number" id="totalUnits" min="1" step="1" placeholder="ระบุจำนวนชิ้นงานทั้งหมด (เช่น 1250)" required
+                                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-base text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-burgundy-800/20 focus:border-burgundy-800 transition">
+                        </div>
+                    </div>
+
+                    <!-- Defective Units -->
+                    <div>
+                        <label for="defectiveUnits" class="block text-sm font-medium text-slate-700 mb-1.5">
+                            จำนวนชิ้นงานที่เสีย / ไม่ได้มาตรฐาน <span class="text-burgundy-800">*</span>
+                            <span class="block text-xs text-slate-500 font-normal">Defective Units (ชิ้น)</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-burgundy-800">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <input type="number" id="defectiveUnits" min="0" step="1" placeholder="ระบุจำนวนของเสีย (เช่น 42)" required
+                                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-base text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-burgundy-800/20 focus:border-burgundy-800 transition">
+                        </div>
+                    </div>
+
+                    <!-- Custom Inline Validation Message Box (Replaces alert) -->
+                    <div id="validationBox" class="hidden rounded-xl bg-red-50 border border-red-200 p-3.5 text-sm text-red-800 flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-xmark text-red-600 mt-0.5 shrink-0"></i>
+                        <span id="validationMessage">กรุณากรอกข้อมูลให้ถูกต้อง</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit" 
+                            class="flex-1 bg-gradient-to-r from-burgundy-900 to-burgundy-800 hover:from-burgundy-950 hover:to-burgundy-900 text-white font-medium py-3 px-5 rounded-xl shadow-md hover:shadow-lg border border-gold-500/40 transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-calculator text-gold-400"></i>
+                            <span>Calculate & Inspect</span>
+                        </button>
+                        <button type="button" id="resetBtn"
+                            class="sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-5 rounded-xl border border-slate-200 transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Quality Criteria Reference Mini-Guide -->
+                <div class="bg-gold-100/60 px-6 py-4 border-t border-gold-200 text-xs text-slate-600 space-y-1.5">
+                    <div class="font-semibold text-burgundy-900 flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-circle-info text-gold-600"></i>
+                        <span>เกณฑ์มาตรฐานการประเมินคุณภาพ (QC Standard)</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-x-2 gap-y-1">
+                        <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> &le; 2.0% : Grade A (Excellent)</div>
+                        <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-500"></span> &gt; 2.0% - 5.0% : Grade B (Good)</div>
+                        <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> &gt; 5.0% - 10.0% : Grade C (Warning)</div>
+                        <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600"></span> &gt; 10.0% : Grade D (Critical)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN: INSPECTION REPORT DASHBOARD (7 Cols) -->
+            <section class="lg:col-span-7 bg-white rounded-2xl shadow-elegant border border-burgundy-100 overflow-hidden flex flex-col">
+                <div class="bg-burgundy-50 px-6 py-4 border-b border-burgundy-100 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-burgundy-900 text-gold-400 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <h2 class="font-semibold text-burgundy-900 text-base sm:text-lg">รายงานผลการตรวจสอบคุณภาพ (Inspection Report)</h2>
+                    </div>
+                    <span id="reportTimestamp" class="text-xs font-mono text-slate-500">READY</span>
+                </div>
+
+                <div class="p-6 flex-grow flex flex-col justify-between space-y-6">
+                    
+                    <!-- Status Banner -->
+                    <div id="statusBanner" class="rounded-xl p-5 border-2 border-dashed border-slate-200 bg-slate-50/70 transition-all duration-300">
+                        <div class="flex items-center gap-4">
+                            <div id="statusIconWrapper" class="w-12 h-12 rounded-xl bg-slate-200 text-slate-500 flex items-center justify-center text-xl shrink-0">
+                                <i id="statusIcon" class="fa-solid fa-hourglass-half"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-0.5">Production Quality Classification</div>
+                                <div id="statusText" class="text-base sm:text-lg font-bold text-slate-600 font-mono">
+                                    รอรับข้อมูลการผลิตเพื่อประเมินผล...
+                                </div>
+                                <p id="statusSubtext" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                                    กรอกยอดผลิตรวมและยอดของเสียทางด้านซ้าย แล้วกดปุ่ม Calculate &amp; Inspect
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI Summary Cards (4 Boxes) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                        <!-- Total Units -->
+                        <div class="bg-cream rounded-xl p-3.5 border border-slate-200/80">
+                            <div class="text-xs text-slate-500 mb-1">ยอดผลิตรวม</div>
+                            <div id="resTotalUnits" class="text-lg sm:text-xl font-bold font-mono text-slate-800">-</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Total Units</div>
+                        </div>
+                        <!-- Good Units -->
+                        <div class="bg-emerald-50/50 rounded-xl p-3.5 border border-emerald-200/70">
+                            <div class="text-xs text-emerald-700 mb-1">ชิ้นงานผ่านมาตรฐาน</div>
+                            <div id="resGoodUnits" class="text-lg sm:text-xl font-bold font-mono text-emerald-700">-</div>
+                            <div class="text-[11px] text-emerald-600/80 mt-0.5">Good Units</div>
+                        </div>
+                        <!-- Defective Units -->
+                        <div class="bg-rose-50/50 rounded-xl p-3.5 border border-rose-200/70">
+                            <div class="text-xs text-rose-700 mb-1">ยอดของเสีย</div>
+                            <div id="resDefectiveUnits" class="text-lg sm:text-xl font-bold font-mono text-rose-700">-</div>
+                            <div class="text-[11px] text-rose-600/80 mt-0.5">Defective Units</div>
+                        </div>
+                        <!-- Defect Rate % -->
+                        <div class="bg-burgundy-50 rounded-xl p-3.5 border border-gold-500/60 relative overflow-hidden">
+                            <div class="text-xs font-medium text-burgundy-900 mb-1">อัตราของเสีย</div>
+                            <div id="resDefectRate" class="text-lg sm:text-xl font-bold font-mono text-burgundy-800">-</div>
+                            <div class="text-[11px] text-burgundy-700/80 mt-0.5">Defect Rate (%)</div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Proportion Progress Bar (Good vs Defect) -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-medium">
+                            <span class="text-emerald-700 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>
+                                ชิ้นงานดี (Yield): <span id="yieldPercentText" class="font-mono font-semibold">0.00%</span>
+                            </span>
+                            <span class="text-rose-700 flex items-center gap-1.5">
+                                ของเสีย (Defect): <span id="defectPercentText" class="font-mono font-semibold">0.00%</span>
+                                <span class="w-2.5 h-2.5 rounded-sm bg-rose-600 inline-block"></span>
+                            </span>
+                        </div>
+                        <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden flex border border-slate-200 p-0.5">
+                            <div id="goodBar" class="bg-emerald-500 h-full rounded-l-full transition-all duration-500" style="width: 0%"></div>
+                            <div id="defectBar" class="bg-rose-600 h-full rounded-r-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Formatted Structured Report Table -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-burgundy-900 text-white text-xs uppercase">
+                                <tr>
+                                    <th class="px-4 py-2.5 font-medium">รายการประเมิน (Inspection Metric)</th>
+                                    <th class="px-4 py-2.5 font-medium text-right">ค่าที่วัดได้ (Result)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr>
+                                    <td class="px-4 py-2.5 text-slate-600">จำนวนชิ้นงานที่ผลิตได้ทั้งหมด (Total Units Manufactured)</td>
+                                    <td id="tblTotal" class="px-4 py-2.5 text-right font-mono font-semibold text-slate-900">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 text-slate-600">จำนวนชิ้นงานดีผ่านเกณฑ์ (Accepted / Good Units)</td>
+                                    <td id="tblGood" class="px-4 py-2.5 text-right font-mono font-semibold text-emerald-700">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 text-slate-600">จำนวนชิ้นงานที่เสีย/ไม่ได้มาตรฐาน (Defective Units)</td>
+                                    <td id="tblDefect" class="px-4 py-2.5 text-right font-mono font-semibold text-rose-700">-</td>
+                                </tr>
+                                <tr class="bg-burgundy-50/50">
+                                    <td class="px-4 py-2.5 font-medium text-burgundy-900">อัตราของเสีย (Defect Rate Percentage)</td>
+                                    <td id="tblRate" class="px-4 py-2.5 text-right font-mono font-bold text-burgundy-900">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 font-medium text-slate-700">สถานะสายการผลิต (Production Line Status)</td>
+                                    <td id="tblStatus" class="px-4 py-2.5 text-right font-mono font-semibold text-slate-500">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- BOTTOM SECTION: SHIFT INSPECTION LOG -->
+        <section class="bg-white rounded-2xl shadow-elegant border border-burgundy-100 overflow-hidden">
+            <div class="bg-burgundy-50 px-6 py-4 border-b border-burgundy-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-burgundy-900 text-gold-400 flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-semibold text-burgundy-900 text-base sm:text-lg">บันทึกประวัติการตรวจสอบประจำกะ (Shift Inspection Log)</h2>
+                        <p class="text-xs text-slate-500">เปรียบเทียบผลการตรวจสอบแต่ละรอบการผลิตในเซสชันนี้</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    <span id="logCountBadge" class="text-xs font-medium bg-white text-burgundy-900 border border-burgundy-200 px-3 py-1.5 rounded-lg">
+                        0 รายการ
+                    </span>
+                    <button type="button" id="clearLogBtn" class="hidden text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>ล้างประวัติ</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left whitespace-nowrap">
+                    <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                        <tr>
+                            <th class="px-5 py-3.5 font-semibold">#</th>
+                            <th class="px-5 py-3.5 font-semibold">เวลา</th>
+                            <th class="px-5 py-3.5 font-semibold">สายการผลิต / กะ</th>
+                            <th class="px-5 py-3.5 font-semibold text-right">ยอดผลิตรวม</th>
+                            <th class="px-5 py-3.5 font-semibold text-right">ชิ้นงานดี</th>
+                            <th class="px-5 py-3.5 font-semibold text-right">ยอดของเสีย</th>
+                            <th class="px-5 py-3.5 font-semibold text-right">อัตราของเสีย (%)</th>
+                            <th class="px-5 py-3.5 font-semibold">ผลการประเมินคุณภาพ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody" class="divide-y divide-slate-100">
+                        <tr id="emptyLogRow">
+                            <td colspan="8" class="px-6 py-10 text-center text-slate-400">
+                                <i class="fa-regular fa-folder-open text-3xl mb-2 block text-slate-300"></i>
+                                ยังไม่มีประวัติการตรวจสอบ กรุณากรอกข้อมูลด้านบนเพื่อเริ่มบันทึกผล
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER SECTION ================= -->
+    <footer class="bg-burgundy-950 text-burgundy-100 border-t-2 border-gold-500/50 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-left">
+                <span class="font-semibold text-white">IE Quality Control Inspection System</span> &bull; 
+                <span class="text-gold-400">สาขาวิชาวิศวกรรมอุตสาหการ</span>
+            </div>
+            <div class="text-center sm:text-right text-burgundy-200">
+                พัฒนาและเรียบเรียงโดย <span class="text-white font-medium">ผู้ช่วยศาสตราจารย์ชลาลัย วงเวียน</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM Elements
+            const qcForm = document.getElementById('qcForm');
+            const lineNameInput = document.getElementById('lineName');
+            const totalUnitsInput = document.getElementById('totalUnits');
+            const defectiveUnitsInput = document.getElementById('defectiveUnits');
+            const resetBtn = document.getElementById('resetBtn');
+            
+            const validationBox = document.getElementById('validationBox');
+            const validationMessage = document.getElementById('validationMessage');
+
+            // Result Display Elements
+            const reportTimestamp = document.getElementById('reportTimestamp');
+            const statusBanner = document.getElementById('statusBanner');
+            const statusIconWrapper = document.getElementById('statusIconWrapper');
+            const statusIcon = document.getElementById('statusIcon');
+            const statusText = document.getElementById('statusText');
+            const statusSubtext = document.getElementById('statusSubtext');
+
+            const resTotalUnits = document.getElementById('resTotalUnits');
+            const resGoodUnits = document.getElementById('resGoodUnits');
+            const resDefectiveUnits = document.getElementById('resDefectiveUnits');
+            const resDefectRate = document.getElementById('resDefectRate');
+
+            const yieldPercentText = document.getElementById('yieldPercentText');
+            const defectPercentText = document.getElementById('defectPercentText');
+            const goodBar = document.getElementById('goodBar');
+            const defectBar = document.getElementById('defectBar');
+
+            const tblTotal = document.getElementById('tblTotal');
+            const tblGood = document.getElementById('tblGood');
+            const tblDefect = document.getElementById('tblDefect');
+            const tblRate = document.getElementById('tblRate');
+            const tblStatus = document.getElementById('tblStatus');
+
+            // Log Elements
+            const logTableBody = document.getElementById('logTableBody');
+            const emptyLogRow = document.getElementById('emptyLogRow');
+            const logCountBadge = document.getElementById('logCountBadge');
+            const clearLogBtn = document.getElementById('clearLogBtn');
+
+            let inspectionHistory = [];
+
+            // Helper: Format Number with Commas
+            const formatNumber = (num) => {
+                return Number(num).toLocaleString('en-US');
+            };
+
+            // Helper: Show Inline Validation Error
+            const showError = (msg) => {
+                validationMessage.textContent = msg;
+                validationBox.classList.remove('hidden');
+            };
+
+            // Helper: Hide Inline Validation Error
+            const hideError = () => {
+                validationBox.classList.add('hidden');
+            };
+
+            // Quality Classification Function (Matches Exact Engineering Specs)
+            const classifyQuality = (defectRate) => {
+                if (defectRate <= 2.0) {
+                    return {
+                        status: 'STATUS: EXCELLENT (Grade A Production Line)',
+                        shortGrade: 'Grade A (Excellent)',
+                        description: 'สายการผลิตมีประสิทธิภาพดีเยี่ยม อัตราของเสียอยู่ในเกณฑ์มาตรฐานสูงสุด',
+                        bannerClass: 'border-emerald-500 bg-emerald-50/90',
+                        iconWrapperClass: 'bg-emerald-600 text-white shadow-sm',
+                        iconClass: 'fa-solid fa-circle-check',
+                        textClass: 'text-emerald-900',
+                        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                    };
+                } else if (defectRate <= 5.0) {
+                    return {
+                        status: 'STATUS: GOOD (Grade B - Regular Maintenance Required)',
+                        shortGrade: 'Grade B (Good)',
+                        description: 'คุณภาพอยู่ในเกณฑ์ดี ควรดำเนินการบำรุงรักษาเชิงป้องกันตามรอบปกติ',
+                        bannerClass: 'border-sky-500 bg-sky-50/90',
+                        iconWrapperClass: 'bg-sky-600 text-white shadow-sm',
+                        iconClass: 'fa-solid fa-wrench',
+                        textClass: 'text-sky-900',
+                        badgeClass: 'bg-sky-100 text-sky-800 border-sky-300'
+                    };
+                } else if (defectRate <= 10.0) {
+                    return {
+                        status: 'STATUS: WARNING (Grade C - High Defect Inspection Needed)',
+                        shortGrade: 'Grade C (Warning)',
+                        description: 'คำเตือน: อัตราของเสียสูงกว่าเกณฑ์ปกติ จำเป็นต้องตรวจสอบกระบวนการผลิตอย่างละเอียด',
+                        bannerClass: 'border-amber-500 bg-amber-50/90',
+                        iconWrapperClass: 'bg-amber-500 text-white shadow-sm',
+                        iconClass: 'fa-solid fa-triangle-exclamation',
+                        textClass: 'text-amber-900',
+                        badgeClass: 'bg-amber-100 text-amber-800 border-amber-300'
+                    };
+                } else {
+                    return {
+                        status: 'STATUS: CRITICAL (Grade D - STOP LINE IMMEDIATELY!)',
+                        shortGrade: 'Grade D (Critical)',
+                        description: 'วิกฤต: อัตราของเสียเกิน 10.0% ต้องหยุดสายการผลิตทันทีเพื่อหาสาเหตุและแก้ไข!',
+                        bannerClass: 'border-red-600 bg-red-50/95',
+                        iconWrapperClass: 'bg-red-600 text-white shadow-sm animate-pulse',
+                        iconClass: 'fa-solid fa-octagon-exclamation fa-skull-crossbones',
+                        textClass: 'text-red-900',
+                        badgeClass: 'bg-red-100 text-red-800 border-red-300 font-bold'
+                    };
+                }
+            };
+
+            // Form Submit Handler
+            qcForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                hideError();
+
+                const rawTotal = totalUnitsInput.value.trim();
+                const rawDefective = defectiveUnitsInput.value.trim();
+                const lineName = lineNameInput.value.trim() || `Batch #${inspectionHistory.length + 1}`;
+
+                // Validation Checks
+                if (rawTotal === '' || rawDefective === '') {
+                    showError('กรุณากรอกข้อมูลจำนวนชิ้นงานทั้งหมดและจำนวนของเสียให้ครบถ้วน');
+                    return;
+                }
+
+                const totalUnits = Number(rawTotal);
+                const defectiveUnits = Number(rawDefective);
+
+                if (!Number.isInteger(totalUnits) || !Number.isInteger(defectiveUnits)) {
+                    showError('จำนวนชิ้นงานต้องเป็นตัวเลขจำนวนเต็มเท่านั้น');
+                    return;
+                }
+
+                if (totalUnits <= 0) {
+                    showError('จำนวนชิ้นงานที่ผลิตได้ทั้งหมด (Total Units) ต้องมากกว่า 0 ชิ้น');
+                    return;
+                }
+
+                if (defectiveUnits < 0) {
+                    showError('จำนวนชิ้นงานที่เสีย (Defective Units) ต้องไม่ติดลบ');
+                    return;
+                }
+
+                if (defectiveUnits > totalUnits) {
+                    showError('จำนวนชิ้นงานที่เสียต้องไม่มากกว่าจำนวนชิ้นงานที่ผลิตได้ทั้งหมด');
+                    return;
+                }
+
+                // Calculation
+                const goodUnits = totalUnits - defectiveUnits;
+                const defectRate = (defectiveUnits / totalUnits) * 100.0;
+                const yieldRate = 100.0 - defectRate;
+                const classification = classifyQuality(defectRate);
+
+                // Current Time
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+                // Update Dashboard UI
+                reportTimestamp.textContent = `UPDATED: ${timeString}`;
+
+                // Update Banner
+                statusBanner.className = `rounded-xl p-5 border-2 transition-all duration-300 ${classification.bannerClass}`;
+                statusIconWrapper.className = `w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 ${classification.iconWrapperClass}`;
+                statusIcon.className = classification.iconClass.includes('octagon') ? 'fa-solid fa-circle-exclamation' : classification.iconClass;
+                statusText.className = `text-base sm:text-lg font-bold font-mono ${classification.textClass}`;
+                statusText.textContent = classification.status;
+                statusSubtext.textContent = classification.description;
+
+                // Update KPI Cards
+                resTotalUnits.textContent = formatNumber(totalUnits);
+                resGoodUnits.textContent = formatNumber(goodUnits);
+                resDefectiveUnits.textContent = formatNumber(defectiveUnits);
+                resDefectRate.textContent = `${defectRate.toFixed(2)}%`;
+
+                // Update Progress Bars
+                yieldPercentText.textContent = `${yieldRate.toFixed(2)}%`;
+                defectPercentText.textContent = `${defectRate.toFixed(2)}%`;
+                goodBar.style.width = `${yieldRate}%`;
+                defectBar.style.width = `${defectRate}%`;
+
+                // Update Summary Table
+                tblTotal.textContent = `${formatNumber(totalUnits)} ชิ้น`;
+                tblGood.textContent = `${formatNumber(goodUnits)} ชิ้น`;
+                tblDefect.textContent = `${formatNumber(defectiveUnits)} ชิ้น`;
+                tblRate.textContent = `${defectRate.toFixed(2)}%`;
+                tblStatus.textContent = classification.status;
+                tblStatus.className = `px-4 py-2.5 text-right font-mono font-semibold ${classification.textClass}`;
+
+                // Add to Shift Inspection Log
+                const record = {
+                    id: inspectionHistory.length + 1,
+                    time: timeString,
+                    lineName,
+                    totalUnits,
+                    goodUnits,
+                    defectiveUnits,
+                    defectRate,
+                    classification
+                };
+                inspectionHistory.unshift(record); // Add latest to top
+                renderLogTable();
+            });
+
+            // Render Log Table
+            const renderLogTable = () => {
+                logCountBadge.textContent = `${inspectionHistory.length} รายการ`;
+
+                if (inspectionHistory.length === 0) {
+                    clearLogBtn.classList.add('hidden');
+                    logTableBody.innerHTML = '';
+                    logTableBody.appendChild(emptyLogRow);
+                    return;
+                }
+
+                clearLogBtn.classList.remove('hidden');
+                logTableBody.innerHTML = inspectionHistory.map((item, index) => {
+                    const rowNumber = inspectionHistory.length - index;
+                    return `
+                        <tr class="hover:bg-burgundy-50/40 transition">
+                            <td class="px-5 py-3.5 font-mono text-slate-500">${rowNumber}</td>
+                            <td class="px-5 py-3.5 font-mono text-xs text-slate-600">${item.time}</td>
+                            <td class="px-5 py-3.5 font-medium text-slate-800">${escapeHtml(item.lineName)}</td>
+                            <td class="px-5 py-3.5 font-mono text-right text-slate-700">${formatNumber(item.totalUnits)}</td>
+                            <td class="px-5 py-3.5 font-mono text-right text-emerald-700">${formatNumber(item.goodUnits)}</td>
+                            <td class="px-5 py-3.5 font-mono text-right text-rose-700">${formatNumber(item.defectiveUnits)}</td>
+                            <td class="px-5 py-3.5 font-mono text-right font-bold text-burgundy-900">${item.defectRate.toFixed(2)}%</td>
+                            <td class="px-5 py-3.5">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono border ${item.classification.badgeClass}">
+                                    ${item.classification.status}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            };
+
+            // Escape HTML to prevent XSS in Line Name
+            const escapeHtml = (unsafe) => {
+                return unsafe
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            };
+
+            // Reset Form & Dashboard Handler
+            resetBtn.addEventListener('click', () => {
+                qcForm.reset();
+                hideError();
+
+                reportTimestamp.textContent = 'READY';
+                statusBanner.className = 'rounded-xl p-5 border-2 border-dashed border-slate-200 bg-slate-50/70 transition-all duration-300';
+                statusIconWrapper.className = 'w-12 h-12 rounded-xl bg-slate-200 text-slate-500 flex items-center justify-center text-xl shrink-0';
+                statusIcon.className = 'fa-solid fa-hourglass-half';
+                statusText.className = 'text-base sm:text-lg font-bold text-slate-600 font-mono';
+                statusText.textContent = 'รอรับข้อมูลการผลิตเพื่อประเมินผล...';
+                statusSubtext.textContent = 'กรอกยอดผลิตรวมและยอดของเสียทางด้านซ้าย แล้วกดปุ่ม Calculate & Inspect';
+
+                resTotalUnits.textContent = '-';
+                resGoodUnits.textContent = '-';
+                resDefectiveUnits.textContent = '-';
+                resDefectRate.textContent = '-';
+
+                yieldPercentText.textContent = '0.00%';
+                defectPercentText.textContent = '0.00%';
+                goodBar.style.width = '0%';
+                defectBar.style.width = '0%';
+
+                tblTotal.textContent = '-';
+                tblGood.textContent = '-';
+                tblDefect.textContent = '-';
+                tblRate.textContent = '-';
+                tblStatus.textContent = '-';
+                tblStatus.className = 'px-4 py-2.5 text-right font-mono font-semibold text-slate-500';
+            });
+
+            // Clear Log Handler
+            clearLogBtn.addEventListener('click', () => {
+                inspectionHistory = [];
+                renderLogTable();
+            });
+        });
+    </script>
+</body>
+</html>
